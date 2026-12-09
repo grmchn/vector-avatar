@@ -1,6 +1,6 @@
-# vector-avator
+# vector-avatar
 
-**English summary:** vector-avator turns a single character illustration into a 2D vector avatar that moves with a 3D skeleton: gestures with generated arms and 8 hand shapes, head turns up to ±30° (optionally the whole body up to ±90° with turned key drawings and in-betweens), swinging ears and tails, automatic outlines, living eyes (blinks, micro saccades, gaze) and an idle weight shift, lip-sync, video export, and an explainer-video pipeline (content / script / semantic tags -> gestures, pointing, beats, pauses, weight shifts from foot to foot and short expression accents -> TTS of your choice -> capture -> compose). Motion rules learned from reviews are written down for agents. It runs in the browser (TypeScript + Canvas 2D, no 3D model). A Claude Code skill (`.claude/skills/vector-avator/`) walks you through making your own character: Codex imagegen restyles the picture and draws two character sheets, then Fable 5.2 draws the fill-only SVG parts. The sample character "Kariusagi" is included. Documentation is in Japanese.
+**English summary:** vector-avatar turns a single character illustration into a 2D vector avatar that moves with a 3D skeleton: gestures with generated arms and 8 hand shapes, head turns up to ±30° (optionally the whole body up to ±90° with turned key drawings and in-betweens), swinging ears and tails, automatic outlines, living eyes (blinks, micro saccades, gaze) and an idle weight shift, lip-sync, video export, and an explainer-video pipeline (content / script / semantic tags -> gestures, pointing, beats, pauses, weight shifts from foot to foot and short expression accents -> TTS of your choice -> capture -> compose). Motion rules learned from reviews are written down for agents. It runs in the browser (TypeScript + Canvas 2D, no 3D model). A Claude Code skill (`.claude/skills/vector-avatar/`) walks you through making your own character: Codex imagegen restyles the picture and draws two character sheets, then Fable 5.2 draws the fill-only SVG parts. The sample character "Kariusagi" is included. Documentation is in Japanese.
 
 ---
 
@@ -21,7 +21,7 @@
 - **自動輪郭線：** 部品は塗りだけで、線は描画時に引きます。手前の部品が同じか近い色の部品に重なる縁にだけ線が出ます。手描き風の線（強弱・揺らぎ・ボイル）も選べます。
 - **表情と口パク：** 目（開・半目・閉）、口（無音・あ・い・う・え・お）、表情 4 種（通常・笑顔・驚き・困り）。テキストや音声から口パクを作れます。
 - **止まらない体と目：** 自動まばたき、目の泳ぎ（虹彩が小さく跳ぶ）、呼吸、重心の左右移動（待機の微動）を、モーションに重ねて常に入れます。
-- **動きのルール：** 実際に動画をレビューして分かった「自然に見える動き」のルール（ニコニコの目で止めない、腰を動かし続ける、カメラ目線を基本にする、同じ身振りを続けない、など）を、エージェント向けにまとめています（`.claude/skills/vector-avator/references/motion-rules.md`）。モーションの検査ツールもあります。
+- **動きのルール：** 実際に動画をレビューして分かった「自然に見える動き」のルール（ニコニコの目で止めない、腰を動かし続ける、カメラ目線を基本にする、同じ身振りを続けない、など）を、エージェント向けにまとめています（`.claude/skills/vector-avatar/references/motion-rules.md`）。モーションの検査ツールもあります。
 - **解説動画：** 内容・台本・意味タグの 3 層のデータから、身振り・指差し・声に合わせたビート・間の演技・重心の入れ替え・表情のアクセントを自動で付け、音声・撮影・合成まで 1 コマンドで書き出します。TTS は好きなものを使えます。
 - **動画の書き出し：** コマごとに時計を止めて撮るので、マシンの速さに関係なく同じ動画になります。
 
@@ -30,8 +30,8 @@
 必要なもの：Node 22、npm。
 
 ```bash
-git clone https://github.com/grmchn/vector-avator.git
-cd vector-avator
+git clone https://github.com/grmchn/vector-avatar.git
+cd vector-avatar
 npm install
 npm run dev
 ```
@@ -52,7 +52,7 @@ node tools/vector/record.mjs --out out/explain --motion explain
 
 ## 自分のキャラを作る
 
-このフォルダで [Claude Code](https://claude.com/claude-code) を開くと、Skill `vector-avator`（`.claude/skills/vector-avator/SKILL.md`）が読み込まれます。「この絵のキャラを追加して」のように頼むと、次の手順で進みます。
+このフォルダで [Claude Code](https://claude.com/claude-code) を開くと、Skill `vector-avatar`（`.claude/skills/vector-avatar/SKILL.md`）が読み込まれます。「この絵のキャラを追加して」のように頼むと、次の手順で進みます。
 
 1. キャラの特徴の箇条書きを書く
 2. 画風をそろえた正面の立ち姿を作る（Codex imagegen）
@@ -110,7 +110,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 - 体を 15° より大きく向けるときは `--turn on`（回転の絵を使う）を付けます。
 - 演技は既定で、指差し・ビート・身振りの変化・間の演技・体の向き・首の振りに加えて、体重をかける足の入れ替え（`weight`）と、笑顔・驚き・困りを行の一部だけにする表情のアクセント（`eyes`）を入れます。`tools/explainer/build_timeline.py --acting` で選べます。
 - 書き出したモーションは `.venv/bin/python tools/motion/lint_motion.py data/motions/explainer/<名前>.json` で、動きのルール（ふつうの目の割合、腰が止まっている時間など）に合っているかを確かめられます。
-- データの形式は `.claude/skills/vector-avator/references/explainer-format.md`、キャラ定義（声・性格・演技の癖・撮影の既定値）は `avatar-package.md` にあります。
+- データの形式は `.claude/skills/vector-avatar/references/explainer-format.md`、キャラ定義（声・性格・演技の癖・撮影の既定値）は `avatar-package.md` にあります。
 
 ## フォルダ構成
 
@@ -128,7 +128,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | `tools/lipsync/` | 口パクの作成 |
 | `tools/motion/` | モーションの検査（`lint_motion.py`） |
 | `tools/explainer/`・`tools/avatar/` | 解説動画の道具と、キャラ定義の読み込み・検査 |
-| `.claude/skills/vector-avator/` | Skill（手順書と部品仕様） |
+| `.claude/skills/vector-avatar/` | Skill（手順書と部品仕様） |
 
 ## 更新履歴
 

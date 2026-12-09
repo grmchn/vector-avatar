@@ -68,9 +68,9 @@ def main():
         "dec": {"class_type": "VAEDecode", "inputs": {"samples": ["sample", 0], "vae": ["vae", 0]}},
         "adec": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["sample", 0], "vae": ["avae", 0]}},
         "video": {"class_type": "CreateVideo", "inputs": {"images": ["dec", 0], "audio": ["adec", 0], "fps": 24.0, "bit_depth": 8}},
-        "save": {"class_type": "SaveVideo", "inputs": {"video": ["video", 0], "filename_prefix": "vector-avator/turntable", "format": "auto", "format.codec": "auto"}},
+        "save": {"class_type": "SaveVideo", "inputs": {"video": ["video", 0], "filename_prefix": "vector-avatar/turntable", "format": "auto", "format.codec": "auto"}},
     }
-    pid = call(f"{a.server}/prompt", {"prompt": g, "client_id": "vector-avator"})["prompt_id"]
+    pid = call(f"{a.server}/prompt", {"prompt": g, "client_id": "vector-avatar"})["prompt_id"]
     t0 = time.time()
     while True:
         h = call(f"{a.server}/history/{pid}")

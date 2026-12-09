@@ -9,7 +9,7 @@ declare const __BUILD_ID__: string;
 const root = document.getElementById("app")!;
 root.innerHTML = `
   <header class="container app-header">
-    <span class="brand">vector-avator</span>
+    <span class="brand">vector-avatar</span>
     <button class="status-pill" id="status" data-state="warn" aria-live="polite">
       <span class="dot" aria-hidden="true"></span><span id="status-text">◷ 読み込み中</span>
     </button>

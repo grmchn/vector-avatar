@@ -1,11 +1,11 @@
 ---
-name: vector-avator
-description: Turn a single character illustration into a moving 2D vector avatar for this repository (vector-avator): restyle it and make two character sheets with Codex imagegen, have Fable 5.2 draw fill-only SVG parts with hidden regions completed, check them, put hand templates on, and play gestures, head turns, blinking and lip-sync in the viewer; optionally add turned body / head drawings (30/60/90 deg) and make explainer videos from content / script / semantic tags. Also use when writing or reviewing motions (motion rules: keep the hips moving, neutral eyes with moving irises, camera-first acting). 一枚絵から、身振り手振りで動くベクターキャラを作る手順と、動きのルール。
+name: vector-avatar
+description: Turn a single character illustration into a moving 2D vector avatar for this repository (vector-avatar): restyle it and make two character sheets with Codex imagegen, have Fable 5.2 draw fill-only SVG parts with hidden regions completed, check them, put hand templates on, and play gestures, head turns, blinking and lip-sync in the viewer; optionally add turned body / head drawings (30/60/90 deg) and make explainer videos from content / script / semantic tags. Also use when writing or reviewing motions (motion rules: keep the hips moving, neutral eyes with moving irises, camera-first acting). 一枚絵から、身振り手振りで動くベクターキャラを作る手順と、動きのルール。
 ---
 
 # 一枚絵から、動くベクターキャラを作る
 
-このリポジトリ（vector-avator）に、新しいキャラクターを追加する手順です。キャラの一枚絵から、画風をそろえた正面の立ち姿とキャラクターシートを作り、Fable 5.2 に部品をベクターで描き起こさせ、検査してからビューアで動かします。
+このリポジトリ（vector-avatar）に、新しいキャラクターを追加する手順です。キャラの一枚絵から、画風をそろえた正面の立ち姿とキャラクターシートを作り、Fable 5.2 に部品をベクターで描き起こさせ、検査してからビューアで動かします。
 
 見本は仮うさぎ（キャラ ID `usagi`。元の絵は `inputs/kariusagi/`）です。各段階の完成品が `public/characters/usagi/vector/` と `tools/vector/sheets/characters/usagi.*` にあるので、迷ったら見比べてください。
 

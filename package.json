@@ -1,5 +1,5 @@
 {
-  "name": "vector-avator",
+  "name": "vector-avatar",
   "private": true,
   "version": "0.1.0",
   "description": "A 2D vector avatar made from one character illustration, moved by a 3D skeleton",

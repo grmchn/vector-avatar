@@ -4,19 +4,19 @@
 
 ---
 
-あなたは vector-avator リポジトリ（リポジトリのルートが作業ディレクトリ）で、キャラクター「{{NAME}}」（キャラ ID `{{ID}}`）の 2D アニメーション用の部品を、ベクター（ベジェ曲線）で描き起こす担当です。
+あなたは vector-avatar リポジトリ（リポジトリのルートが作業ディレクトリ）で、キャラクター「{{NAME}}」（キャラ ID `{{ID}}`）の 2D アニメーション用の部品を、ベクター（ベジェ曲線）で描き起こす担当です。
 描いた部品は、ベクター立ち絵のレンダラー（`src/renderers/vector/`）が読み込み、3D の骨格の動きに合わせて動かします。腕は描画時にプログラムで生成し、輪郭線も描画時に自動で引きます。あなたは、それ以外の部品の「塗りの形」を、隠れる部分まで補完して描きます。
 
 ## 最初に読むもの
 
-1. `.claude/skills/vector-avator/references/parts-spec.md` — **仕様（最優先）**。ファイル形式（`vector.json`）、座標、部品の一覧と命名、補完のルール、検査方法。
+1. `.claude/skills/vector-avatar/references/parts-spec.md` — **仕様（最優先）**。ファイル形式（`vector.json`）、座標、部品の一覧と命名、補完のルール、検査方法。
 2. 参照画像（`public/characters/{{ID}}/vector/ref/`）
    - `front.png`（1024×1536）— **主な参照**。この絵と同じ座標・大きさで正面の部品を描く。
    - `sheet_turnaround.png` — 4 面図（正面・斜め・側面・背面）と手の形 4 種。隠れる部分（背中側、しっぽの付け根、耳の根元）の形の手がかり。
    - `sheet_face.png` — 顔の差分（目：開・半目・閉じ、口：閉・あ・い・う・え・お、表情：通常・笑顔・驚き・困り）。
    - `angle_*.png`・`turntable.mp4`（ある場合）— 360 度回転動画。立体の形の手がかり（画風は参考にしない）。
 3. 見本：`public/characters/usagi/vector/vector.json`（仮うさぎ。補完の水準・親子・支点・骨格の目印・腕・揺れ物・`qa` の書き方の参考。座標は流用しない）。
-4. 描き方の作法：`.claude/skills/vector-avator/references/drawing-workflow.md`、`visual-qa.md`、`art-json.md`（`vector.json` は `art.json` の上位互換）。確認画面の見本は `.claude/skills/vector-avator/assets/example-guide.png`。`assets/mini-character.json` は線あり・大文字の部品名の古い形式の作例なので、補完の考え方だけを参考にし、形式は仕様に従う。
+4. 描き方の作法：`.claude/skills/vector-avatar/references/drawing-workflow.md`、`visual-qa.md`、`art-json.md`（`vector.json` は `art.json` の上位互換）。確認画面の見本は `.claude/skills/vector-avatar/assets/example-guide.png`。`assets/mini-character.json` は線あり・大文字の部品名の古い形式の作例なので、補完の考え方だけを参考にし、形式は仕様に従う。
 
 ## 守ること
 

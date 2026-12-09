@@ -1,5 +1,5 @@
 """Check a vector character (public/characters/<id>/vector/vector.json) against
-.claude/skills/vector-avator/references/parts-spec.md, run the vector_layers.py validator/build (tools/vector/layers/), and render review images.
+.claude/skills/vector-avatar/references/parts-spec.md, run the vector_layers.py validator/build (tools/vector/layers/), and render review images.
 
 usage: .venv/bin/python tools/vector/check_parts.py <id> [--no-render] [--json PATH]
 exit code 0 when there are no errors.
@@ -21,7 +21,7 @@ REQUIRED = (["torso", "neck", "head", "leg_L", "leg_R", "nose"]
             + [f"eye_{s}_{k}" for s in SIDES for k in ("white", "iris", "pupil", "half", "closed")]
             + [f"mouth_{k}" for k in ("closed", "a", "i", "u", "e", "o", "smile", "surprise", "trouble")]
             + [f"hand_{s}_{k}" for s in SIDES for k in HANDS_LEGACY])
-# hand set (.claude/skills/vector-avator/references/parts-spec.md 4.3): the original four are always required. The newer
+# hand set (.claude/skills/vector-avatar/references/parts-spec.md 4.3): the original four are always required. The newer
 # four are required as soon as a character has palm_up, peace or thumbs_up (point_front alone
 # does not count: it was optional before); a character with none is the legacy set (warning
 # only), so existing characters keep passing
@@ -85,7 +85,7 @@ def check(art, relax=frozenset()):
                 E.append(f"missing required part: {h} (hand set of {', '.join(HANDS_LEGACY + HANDS_NEW)})")
     else:
         miss = sorted({h.split("_", 2)[2] for h in new_hands if h not in by_id})
-        W.append(f"legacy hand set: add {', '.join(miss)} for each side (.claude/skills/vector-avator/references/parts-spec.md 4.3)")
+        W.append(f"legacy hand set: add {', '.join(miss)} for each side (.claude/skills/vector-avatar/references/parts-spec.md 4.3)")
     for pid, p in by_id.items():  # hands are drawn from the wrist (pivot) downward
         if re.fullmatch(r"hand_[LR]_[a-z_]+", pid) and p.get("shapes"):
             try:
@@ -210,7 +210,7 @@ def check(art, relax=frozenset()):
     if art.get("parallax", {}).get("feature", 0) < 0:
         E.append("parallax.feature must not be negative (features are on the front of the head)")
 
-    # head turn tunables (.claude/skills/vector-avator/references/parts-spec.md 3.5.1, src/renderers/vector/head.ts HeadTurn)
+    # head turn tunables (.claude/skills/vector-avatar/references/parts-spec.md 3.5.1, src/renderers/vector/head.ts HeadTurn)
     HEAD_TURN = {"radius": (0.5, 2.5), "rimFalloff": (1, 4), "shift": (0, 0.4), "domeFloor": (0, 1), "irisRoll": (0, 0.5), "pupilDepth": (1, 2), "irisSqueeze": (0, 1), "lidFollow": (0, 1.5),
                  "earSqueeze": (0, 0.6), "earIn": (0, 1.5), "earInner": (0, 0.3), "earWidthTurn": (0, 1.5), "noseDepth": (0.8, 1.5), "pitchGain": (0, 2)}
     ht = art.get("headTurn", {})
@@ -615,7 +615,7 @@ def compose_view(front, view, head=None):
     hsk = head["skeleton"] if head else fs
     dx, dy = vs["head"][0] - hsk["head"][0], vs["head"][1] - hsk["head"][1]
     if not head and view.get("headOffset"):
-        # the front head turned along with the body sits off the pivot (.claude/skills/vector-avator/references/parts-spec.md 8.2);
+        # the front head turned along with the body sits off the pivot (.claude/skills/vector-avatar/references/parts-spec.md 8.2);
         # the renderer applies it in id071
         dx, dy = dx + view["headOffset"][0], dy + view["headOffset"][1]
     heads = head_ids(front)
@@ -722,7 +722,7 @@ def check_view(front, view):
     for p in view.get("parts", []):
         if p.get("bone") in fch and p["bone"] not in vch:
             W.append(f"view part {p['id']} hangs on chain {p['bone']} but the view has no chain for it (front chain shifted by the hips is used)")
-    # skeleton.head is the head pivot = centre of the neck's upper end (.claude/skills/vector-avator/references/parts-spec.md 8.2)
+    # skeleton.head is the head pivot = centre of the neck's upper end (.claude/skills/vector-avatar/references/parts-spec.md 8.2)
     neck = next((p for p in view.get("parts", []) if p["id"] == "neck"), None)
     hd = view.get("skeleton", {}).get("head")
     if neck and isinstance(hd, list):
@@ -746,7 +746,7 @@ def path_points(d: str):
 
 
 def check_head_view(front, head, E, W):
-    """Turned head (head60.json / head90.json, .claude/skills/vector-avator/references/parts-spec.md 8.3, 8.5)."""
+    """Turned head (head60.json / head90.json, .claude/skills/vector-avatar/references/parts-spec.md 8.3, 8.5)."""
     for k in ("head", "head_center", "head_radius"):
         v = head.get("skeleton", {}).get(k)
         if not (isinstance(v, list) and len(v) == 2):
@@ -847,7 +847,7 @@ def main():
     ap.add_argument("id")
     ap.add_argument("--json", type=Path, help="vector.json path (default: public/characters/<id>/vector/vector.json)")
     ap.add_argument("--no-render", action="store_true")
-    ap.add_argument("--view", help="check a turned body view instead (e.g. body30: public/characters/<id>/vector/body30.json, .claude/skills/vector-avator/references/parts-spec.md §7), or a turned head (head30 / head60 / head90, §8; head30_opp etc. for the opposite direction)")
+    ap.add_argument("--view", help="check a turned body view instead (e.g. body30: public/characters/<id>/vector/body30.json, .claude/skills/vector-avatar/references/parts-spec.md §7), or a turned head (head30 / head60 / head90, §8; head30_opp etc. for the opposite direction)")
     ap.add_argument("--body", help="with --view head60/head90: the body view file to put the head on (default: the body at the same angle)")
     a = ap.parse_args()
     if a.view:
