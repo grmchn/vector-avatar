@@ -31,6 +31,26 @@
    }
   },
   {
+   "id": "L01a",
+   "scene": "title",
+   "visual": {
+    "clip": "title"
+   },
+   "gist": "あいさつして、自分の名前を名乗る",
+   "emotion": "joy",
+   "tags": [
+    {
+     "tag": "greet"
+    }
+   ],
+   "seconds": 2.0,
+   "reference": {
+    "ja": "こんにちは、（キャラ名）です。",
+    "en": "Hi, I'm (name)."
+   },
+   "note": "キャラ名を名乗る"
+  },
+  {
    "id": "L02",
    "scene": "title",
    "visual": {

@@ -48,10 +48,10 @@ def test_rewrite_warnings():
     content, script = legacy()
     s = copy.deepcopy(script)
     s["lines"][0]["ja_kana"] = "あ"                                   # far too short
-    s["lines"][1]["ja"] = "ぼくがぜんぶ見せちゃうね。"                    # first person not the persona's
-    s["lines"][2]["ja"] = s["lines"][2]["ja"].replace("画像生成", "AI の絵")   # a term rewritten away
-    s["lines"][3]["ja_tts"] = "次に、動画生成AIで"                       # letters left for TTS
-    s["lines"][4]["ja"] = "あ" * 80                                     # subtitle too long
+    s["lines"][2]["ja"] = "ぼくがぜんぶ見せちゃうね。"                    # first person not the persona's
+    s["lines"][3]["ja"] = s["lines"][3]["ja"].replace("画像生成", "AI の絵")   # a term rewritten away
+    s["lines"][4]["ja_tts"] = "次に、動画生成AIで"                       # letters left for TTS
+    s["lines"][5]["ja"] = "あ" * 80                                     # subtitle too long
     pkg = PKG.resolve({"id": "x", "persona": {"firstPerson": "ワタシ"}})
     w = MS.rewrite_warnings(content, s, pkg)
     assert any(x.startswith("L01: length") for x in w)
@@ -64,6 +64,6 @@ def test_rewrite_warnings():
 def test_first_person_inside_another_word_is_not_doubled():
     content, script = legacy()
     s = copy.deepcopy(script)
-    s["lines"][1]["ja"] = "わたくしがぜんぶ見せます。"
+    s["lines"][2]["ja"] = "わたくしがぜんぶ見せます。"
     w = MS.rewrite_warnings(content, s, PKG.resolve({"id": "x", "persona": {"firstPerson": "わたくし"}}))
     assert not any("first person" in x for x in w)

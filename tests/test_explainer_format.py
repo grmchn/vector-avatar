@@ -57,7 +57,7 @@ def test_override_wins():
     script = EF.read_json(SAMPLES / "vector_howto" / "legacy_id057" / "script.usagi.json")
     legacy = {ln["id"]: ln for ln in EF.to_legacy(content, script)["lines"]}
     assert legacy["L02"]["gesture"] == "nod"            # tag introduce -> explain, overridden
-    assert EF.default_acting(content["lines"][1])[0] == "explain"
+    assert EF.default_acting(content["lines"][2])[0] == "explain"
 
 
 def broken(name, char, fn_content=None, fn_script=None):
@@ -88,10 +88,10 @@ def test_broken_script_is_reported():
     V, U = "vector_howto", "usagi"
     assert any("lines differ" in e for e in broken(V, U, fn_script=lambda s: s["lines"].pop()))
     assert any("order differs" in e for e in broken(V, U, fn_script=lambda s: s["lines"].reverse()))
-    assert any("no anchor" in e for e in broken(V, U, fn_script=lambda s: s["lines"][4].pop("anchors")))
+    assert any("no anchor" in e for e in broken(V, U, fn_script=lambda s: s["lines"][5].pop("anchors")))
     assert any("not in ja_kana" in e for e in
-               broken(V, U, fn_script=lambda s: s["lines"][4]["anchors"]["設計図"].update(kana="ぜろ")))
+               broken(V, U, fn_script=lambda s: s["lines"][5]["anchors"]["設計図"].update(kana="ぜろ")))
     assert any("not in the subtitle" in e for e in
-               broken(V, U, fn_script=lambda s: s["lines"][4]["anchors"]["設計図"].update(ja="図面")))
+               broken(V, U, fn_script=lambda s: s["lines"][5]["anchors"]["設計図"].update(ja="図面")))
     assert any("other than hiragana" in e for e in broken(V, U, fn_script=lambda s: s["lines"][0].update(ja_kana="コンニチハ")))
     assert any("data/characters" in e for e in broken(V, U, fn_script=lambda s: s.update(char="nobody")))

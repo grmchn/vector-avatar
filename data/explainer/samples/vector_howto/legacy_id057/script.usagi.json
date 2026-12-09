@@ -14,6 +14,12 @@
    "en_tts": "From a single drawing, you can make a character that moves like this!"
   },
   {
+   "id": "L01a",
+   "ja": "こんにちは、仮うさぎです。",
+   "ja_tts": "こんにちは、仮うさぎです。",
+   "ja_kana": "こんにちは、かりうさぎです。"
+  },
+  {
    "id": "L02",
    "ja": "今日はその仕組みを、ぜんぶ見せちゃいますね。",
    "ja_tts": "今日はその仕組みを、ぜんぶ見せちゃいますね。",
